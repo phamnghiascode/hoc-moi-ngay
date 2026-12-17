@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học mỗi ngày</title>
+<meta name="claude:search" content="Ứng dụng học tiếng Trung và tiếng Anh 5–10 phút mỗi ngày bằng thẻ ghi nhớ lặp lại ngắt quãng. Phần tiếng Trung dạy từ và câu để hỏi hàng, mặc cả, thanh toán linh kiện điện thoại Samsung; phần tiếng Anh dạy câu dùng khi họp, code review, email và tiếng Anh kiểu Ấn Độ. Có nghe phát âm, trắc nghiệm, danh sách từ vựng và luyện viết câu được Claude chấm. Giống Anki hay Duolingo, giao diện trắng với dải đỏ hoặc xanh như sơ đồ tàu điện.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#121418,#eef1f5);--mut:light-dark(#596070,#9ba4b4);--line:light-dark(#e2e5ea,#2a313c);--soft:light-dark(#f3f5f8,#181d25);--card:light-dark(#ffffff,#131820);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--tc:var(--red);--tt:light-dark(#c81e17,#ff7a6e);--ts:light-dark(#fdecea,#3a1716);--ok:light-dark(#007a45,#4bd08e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body.en{--tc:var(--blue);--tt:light-dark(#0a4fd9,#86aeff);--ts:light-dark(#e8efff,#14234a)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+[lang=zh-CN],.hzf{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--tc);color:#fff;padding:20px max(4vw,16px) 0}
+.r1{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+.pill{background:#fff;color:#121418;border-radius:999px;padding:6px 14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pill::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--amber)}
+.tracks{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
+.tracks button{min-height:44px;border-radius:999px;border:2px solid rgba(255,255,255,.65);background:transparent;color:#fff;padding:6px 18px;font-weight:600}
+.tracks button[aria-pressed=true]{background:#fff;color:#121418;border-color:#fff}
+.tabs{display:flex;gap:2px;overflow-x:auto;margin:6px -4px 0}
+.tabs a{color:#fff;text-decoration:none;padding:12px 12px 10px;border-bottom:4px solid transparent;font-weight:600;white-space:nowrap;opacity:.82}
+.tabs a[aria-current=page]{border-color:#fff;opacity:1}
+main{padding:20px max(4vw,16px) 48px}
+button,.btn{font:inherit;font-weight:600;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+button:hover,.btn:hover{border-color:var(--tc)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.pri{background:var(--tc);border-color:var(--tc);color:#fff}
+kbd{font:500 12px/1 "Be Vietnam Pro",sans-serif;border:1px solid currentColor;border-radius:5px;padding:3px 5px;opacity:.75}
+@media(hover:none){kbd{display:none}}
+.sum{margin:0 0 14px;color:var(--mut);font-weight:500}
+.grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:18px;min-height:440px}
+.metro{position:relative;display:flex;align-items:center;height:20px}
+.metro::before{content:"";position:absolute;left:0;right:0;top:7px;height:6px;border-radius:3px;background:var(--line)}
+.metro .fill{position:absolute;left:0;top:7px;height:6px;border-radius:3px;background:var(--tc)}
+.metro i{position:relative;flex:1;display:flex;justify-content:center}
+.metro i::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--line)}
+.metro i.d::after{background:var(--tc);border-color:var(--tc)}
+.metro i.c::after{width:20px;height:20px;border:5px solid var(--tc)}
+.metro.many i::after{display:none}
+.mline{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut);margin-top:-6px}
+.mline b{color:var(--tt)}
+.body{display:flex;flex-direction:column;gap:16px;flex:1}
+.front{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hz{font-weight:700;line-height:1.1;font-size:clamp(30px,5vw,44px)}
+.hz.xl{font-size:clamp(64px,12vw,104px)}.hz.l{font-size:clamp(44px,8vw,72px)}.hz.s{font-size:clamp(26px,4.2vw,36px)}
+.enf{font-weight:800;line-height:1.12;font-size:clamp(26px,4.4vw,40px)}
+.enf.xl,.enf.l{font-size:clamp(40px,7vw,64px)}
+.py{font-size:19px;color:var(--mut);margin-top:4px}
+.spk{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;flex:none;color:var(--tt);border-color:var(--ts);background:var(--ts)}
+.spk.big{width:96px;height:96px;background:var(--tc);border-color:var(--tc);color:#fff}
+.spk.big svg{width:44px;height:44px}
+.mean{font-size:clamp(20px,2.6vw,24px);font-weight:600;line-height:1.35}
+.mean.big{font-size:clamp(24px,3.6vw,34px);font-weight:800}
+.ask{margin:0;color:var(--tt);font-weight:600}
+.ex{background:var(--soft);border-radius:14px;padding:14px 16px}
+.exr{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.exz{font-size:22px;font-weight:500}.exe{font-size:19px;font-weight:600}
+.ex .spk{width:40px;height:40px;min-height:40px}
+.ex .py{font-size:16px}
+.exv{margin-top:2px}
+.note{margin:0;padding-left:14px;border-left:4px solid var(--amber);color:var(--ink)}
+.hint{margin:0;color:var(--mut)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts>.pri{min-width:200px;min-height:52px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.opt{justify-content:flex-start;text-align:left;min-height:58px;padding:10px 14px;font-weight:500}
+.opt .k{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--soft);font-size:13px;font-weight:600;flex:none}
+.opt .ot{display:flex;flex-direction:column}
+.opt .oz{font-size:22px;font-weight:700}
+.opt small{color:var(--mut);font-size:14px}
+.opt:disabled{cursor:default;opacity:1}
+.opt.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--card))}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.fb{margin:0;font-weight:700}.fb.ok{color:var(--ok)}.fb.no{color:var(--tt)}
+body.en .fb.no{color:light-dark(#c81e17,#ff7a6e)}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.rate button{flex-direction:column;gap:0;min-height:62px;padding:6px 4px}
+.rate small{font-weight:400;font-size:13px;color:var(--mut)}
+.rate .r0{border-color:color-mix(in srgb,var(--red) 55%,var(--line))}
+.rate .r1{border-color:color-mix(in srgb,var(--amber) 70%,var(--line))}
+.rate .r2{background:var(--tc);border-color:var(--tc);color:#fff}.rate .r2 small{color:#fff;opacity:.85}
+.rate .r3{border-color:color-mix(in srgb,var(--green) 60%,var(--line))}
+.done{align-items:flex-start;justify-content:center}
+.done h2{font-size:clamp(30px,4.6vw,44px);line-height:1.05;margin:0}
+.done .sub{margin:0;font-size:18px;color:var(--mut)}
+.done .next{display:flex;flex-wrap:wrap;gap:10px}
+.term{width:88px;height:88px}
+.side{display:flex;flex-direction:column;gap:26px}
+.side h3,.set h3{font-size:16px;margin:0 0 10px}
+.big{font-size:64px;font-weight:800;line-height:1}
+.sub2{font-weight:600;margin-top:4px}
+.small{font-size:14px;color:var(--mut);margin:6px 0 0}
+.today2{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:15px}
+.dot{display:inline-flex;align-items:center;gap:8px}
+.dot::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--mut)}
+.dot.on::before{background:var(--green);border-color:var(--green)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:84px;border-bottom:1px solid var(--line)}
+.bars span{flex:1;background:var(--tc);border-radius:3px 3px 0 0}
+.bars span.z{background:var(--line)}
+.bx{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
+.line{display:flex;position:relative}
+.line::before{content:"";position:absolute;left:6%;right:6%;top:31px;height:6px;border-radius:3px;background:var(--tc)}
+.line div{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.line b{height:22px;font-size:16px}
+.line i{width:20px;height:20px;border-radius:50%;background:var(--card);border:5px solid var(--tc);margin-top:2px}
+.line span{font-size:13px;color:var(--mut);margin-top:4px}
+.tps{display:flex;flex-direction:column;gap:8px}
+.tp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;width:100%;text-align:left;justify-content:stretch;padding:10px 12px;font-weight:500}
+.tp em{font-style:normal;color:var(--mut);font-size:14px}
+.tp .bar{grid-column:1/-1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.tp .bar i{display:block;height:100%;background:var(--tc)}
+.tp[aria-pressed=true]{border-color:var(--tc);background:var(--ts)}
+.pgrid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pgrid .card{min-height:0}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.psit{font-size:clamp(20px,2.6vw,26px);font-weight:600;line-height:1.35;margin:0}
+.lab{font-weight:600}
+textarea,input[type=search],select{font:inherit;font-size:18px;width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.pres{display:flex;flex-direction:column;gap:16px}
+.rb{background:var(--soft);border-radius:16px;padding:16px 18px}
+.rb h4{margin:0 0 6px;font-size:15px;color:var(--mut);font-weight:600}
+.rrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rrow p{margin:0;font-size:22px;font-weight:600;line-height:1.35}
+.rb .py{margin:4px 0 0}
+.score{display:flex;gap:6px;align-items:center}
+.score i{width:34px;height:10px;border-radius:5px;background:var(--line)}
+.score i.on{background:var(--tc)}
+.verdict{font-size:20px;font-weight:700;margin:6px 0 0}
+.rb ul{margin:0;padding-left:20px}
+.rb li+li{margin-top:6px}
+.empty{color:var(--mut);border:2px dashed var(--line);border-radius:16px;padding:24px}
+.vtools{display:flex;flex-direction:column;gap:12px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:999px;font-weight:500;padding:6px 14px}
+.chip[aria-pressed=true]{background:var(--tc);border-color:var(--tc);color:#fff}
+.vh{font-size:20px;margin:26px 0 4px;color:var(--tt)}
+.vrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto auto;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.vz{font-size:24px;font-weight:700}.vp{color:var(--mut);margin-left:6px}.ve{font-weight:700;font-size:18px}
+.vrow .spk{width:44px;height:44px;min-height:44px}
+.lv{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.lv.l1{background:var(--ts);color:var(--tt)}
+.lv.l2{background:color-mix(in srgb,var(--amber) 22%,var(--card));color:light-dark(#7a5300,#ffd36b)}
+.lv.l3{background:color-mix(in srgb,var(--green) 18%,var(--card));color:var(--ok)}
+@media(max-width:600px){.vrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"f s" "m l"}.vrow .vf{grid-area:f}.vrow .vm{grid-area:m}.vrow .lv{grid-area:l;justify-self:end}.vrow .spk{grid-area:s}}
+.set{max-width:720px;display:flex;flex-direction:column;gap:18px}
+.set label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.set label.chk{flex-direction:row;align-items:center;gap:12px;font-weight:500;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--tc)}
+.set p{margin:0}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:600}
+.steps span{background:var(--ts);color:var(--tt);border-radius:999px;padding:4px 12px}
+#reset{align-self:flex-start;color:var(--tt)}
+@media(prefers-reduced-motion:no-preference){.metro .fill{transition:width .3s}}
+</style>
+</head>
+<body class="zh">
+<header class="top"><div class="in">
+  <div class="r1"><h1>Học mỗi ngày</h1><span id="streakTop" class="pill">Chuỗi 0 ngày</span></div>
+  <div class="tracks">
+    <button id="t-zh" data-tr="zh" aria-pressed="true"><span class="hzf">中文</span> · buôn linh kiện</button>
+    <button id="t-en" data-tr="en" aria-pressed="false">English · công việc IT</button>
+  </div>
+  <nav class="tabs" aria-label="Các mục">
+    <a href="#hoc">Bài hôm nay</a><a href="#luyen">Luyện câu với Claude</a><a href="#tu-vung">Từ vựng</a><a href="#cai-dat">Cài đặt</a>
+  </nav>
+</div></header>
+
+<main class="in">
+  <section id="v-hoc">
+    <p id="today" class="sum"></p>
+    <div class="grid"><div id="stage"></div><aside id="side" class="side"></aside></div>
+  </section>
+
+  <section id="v-luyen" hidden>
+    <div class="pgrid">
+      <div class="card">
+        <div class="phead"><b id="pnum"></b><span class="row"><button id="pprev" aria-label="Tình huống trước">‹ Trước</button><button id="pnext">Tình huống khác ›</button></span></div>
+        <p class="small" style="margin:0">Đọc tình huống, tự viết câu bằng <span id="plang">tiếng Trung</span>, rồi nhờ Claude chấm và sửa.</p>
+        <p id="psit" class="psit"></p>
+        <label for="ans" class="lab">Câu của bạn</label>
+        <textarea id="ans" rows="3"></textarea>
+        <div class="row"><button id="grade" class="pri">Nhờ Claude chấm</button><button id="showref">Xem câu mẫu</button></div>
+        <p id="pnote" class="small"></p>
+      </div>
+      <div id="pres" class="pres"><div class="empty">Kết quả chấm và câu mẫu sẽ hiện ở đây, kèm nút nghe phát âm.</div></div>
+    </div>
+  </section>
+
+  <section id="v-tu-vung" hidden>
+    <div class="vtools">
+      <input id="q" type="search" placeholder="Tìm chữ Hán, pinyin, tiếng Anh hoặc nghĩa tiếng Việt…" aria-label="Tìm từ">
+      <div id="vchips" class="chips"></div>
+    </div>
+    <p id="vcount" class="small"></p>
+    <div id="vlist"></div>
+  </section>
+
+  <section id="v-cai-dat" hidden>
+    <div class="set">
+      <label for="newPer">Số từ mới mỗi ngày, cho mỗi phần
+        <select id="newPer"><option value="3">3 từ (khoảng 4 phút)</option><option value="5">5 từ (khoảng 6 phút)</option><option value="8">8 từ (khoảng 9 phút)</option><option value="10">10 từ (khoảng 12 phút)</option></select>
+      </label>
+      <label for="rate">Tốc độ đọc
+        <select id="rate"><option value="0.75">Chậm</option><option value="0.9">Vừa</option><option value="1">Bình thường</option></select>
+      </label>
+      <label for="voice">Giọng đọc
+        <select id="voice"><option value="auto">Giọng Claude (nếu có), không thì giọng trình duyệt</option><option value="browser">Luôn dùng giọng của trình duyệt</option></select>
+      </label>
+      <label class="chk"><input id="pin" type="checkbox"> Hiện pinyin ở mặt trước khi ôn</label>
+      <label class="chk"><input id="auto" type="checkbox"> Tự động đọc khi sang thẻ mới</label>
+      <div class="row"><button id="testzh">Nghe thử tiếng Trung</button><button id="testen">Nghe thử tiếng Anh</button></div>
+      <p id="vinfo" class="small"></p>
+      <div>
+        <h3>Cách app sắp lịch ôn</h3>
+        <p>Mỗi lần bạn nhớ đúng, thẻ được đẩy sang chặng xa hơn. Quên thì quay về 1 ngày. Mỗi ngày app chỉ đưa ra thẻ đến hạn cộng vài từ mới, nên 5–10 phút là đủ.</p>
+        <div class="steps" style="margin-top:10px"><span>1 ngày</span><span>2</span><span>4</span><span>7</span><span>14</span><span>30</span><span>60</span><span>120 ngày</span></div>
+      </div>
+      <div>
+        <h3>Lưu tiến độ</h3>
+        <p id="syncinfo"></p>
+      </div>
+      <button id="reset">Xoá toàn bộ tiến độ</button>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const hash=s=>{let h=5381;for(const ch of s)h=(Math.imul(h,33)^ch.codePointAt(0))>>>0;return h.toString(36)};
+const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase();
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const addD=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))};
+const IV=[0,1,2,4,7,14,30,60,120];
+const SPK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+/* Nội dung. Tiếng Trung: chữ|pinyin|nghĩa|ví dụ|pinyin ví dụ|nghĩa ví dụ|ghi chú. Tiếng Anh: câu|nghĩa|ví dụ|ghi chú */
+const T={zh:[
+{k:'co-ban',n:'Chào hỏi & ôn HSK1',d:`
+你好|nǐ hǎo|xin chào|老板，你好！|Lǎobǎn, nǐ hǎo!|Chào ông chủ!
+老板|lǎobǎn|ông chủ, chủ shop|老板，在吗？|Lǎobǎn, zài ma?|Chủ shop ơi, có đó không?|Người Trung hay gọi người bán là 老板, kể cả khi đó là nhân viên.
+在吗|zài ma|có đó không? (câu mở đầu tin nhắn)|在吗？想问个价。|Zài ma? Xiǎng wèn ge jià.|Có đó không? Tôi muốn hỏi giá.
+谢谢|xièxie|cảm ơn|谢谢老板！|Xièxie lǎobǎn!|Cảm ơn ông chủ!
+不客气|bú kèqi|không có gì
+对不起|duìbuqǐ|xin lỗi
+没关系|méi guānxi|không sao
+再见|zàijiàn|tạm biệt
+好的|hǎo de|được, OK|好的，我知道了。|Hǎo de, wǒ zhīdào le.|OK, tôi biết rồi.
+可以|kěyǐ|được, có thể|可以便宜一点吗？|Kěyǐ piányi yìdiǎn ma?|Rẻ hơn chút được không?
+不行|bù xíng|không được|这个价格不行。|Zhège jiàgé bù xíng.|Giá này không được.
+是|shì|là, đúng
+不是|bú shì|không phải
+有|yǒu|có|你有这个吗？|Nǐ yǒu zhège ma?|Bạn có cái này không?
+没有|méiyǒu|không có
+要|yào|cần, muốn, lấy|我要十个。|Wǒ yào shí ge.|Tôi lấy 10 cái.
+不要|bú yào|không cần, không lấy
+多少|duōshao|bao nhiêu|要多少？|Yào duōshao?|Cần bao nhiêu?
+几|jǐ|mấy (số ít)|你要几个？|Nǐ yào jǐ ge?|Bạn cần mấy cái?
+什么|shénme|cái gì|这是什么？|Zhè shì shénme?|Đây là cái gì?
+什么时候|shénme shíhou|khi nào|什么时候发货？|Shénme shíhou fāhuò?|Khi nào gửi hàng?
+哪个|nǎge|cái nào|你要哪个？|Nǐ yào nǎge?|Bạn muốn cái nào?
+这个|zhège|cái này
+那个|nàge|cái kia
+今天|jīntiān|hôm nay
+明天|míngtiān|ngày mai
+昨天|zuótiān|hôm qua
+现在|xiànzài|bây giờ
+知道|zhīdào|biết|我知道了。|Wǒ zhīdào le.|Tôi biết rồi.
+明白|míngbai|hiểu|我不明白。|Wǒ bù míngbai.|Tôi không hiểu.
+请再说一遍|qǐng zài shuō yí biàn|làm ơn nói lại lần nữa
+朋友|péngyou|bạn bè
+越南|Yuènán|Việt Nam|我是越南人。|Wǒ shì Yuènán rén.|Tôi là người Việt Nam.
+中国|Zhōngguó|Trung Quốc`},
+{k:'so-tien',n:'Số đếm & tiền',d:`
+一二三四五六七八九十|yī èr sān sì wǔ liù qī bā jiǔ shí|số 1 đến 10
+零|líng|số 0
+两|liǎng|hai (đứng trước lượng từ)|两个|liǎng ge|hai cái|Đếm đồ vật dùng 两 chứ không dùng 二: 两个, 两台.
+百|bǎi|trăm|一百个|yìbǎi ge|100 cái
+千|qiān|nghìn|两千块|liǎng qiān kuài|2.000 tệ
+万|wàn|vạn (= 10.000)|一万块|yí wàn kuài|10.000 tệ|Người Trung đếm theo vạn: 5万 = 50.000.
+块|kuài|tệ (văn nói)|八十五块一个。|Bāshíwǔ kuài yí ge.|85 tệ một cái.
+元|yuán|tệ, đồng (văn viết)|单价：85元|Dānjià: bāshíwǔ yuán|Đơn giá: 85 tệ
+人民币|rénmínbì|nhân dân tệ (RMB)
+美元|měiyuán|đô la Mỹ (USD)
+钱|qián|tiền|多少钱？|Duōshao qián?|Bao nhiêu tiền?
+个|ge|cái (lượng từ chung)
+台|tái|chiếc (lượng từ cho máy)|十台手机|shí tái shǒujī|10 chiếc điện thoại
+箱|xiāng|thùng|一箱多少个？|Yì xiāng duōshao ge?|Một thùng bao nhiêu cái?
+单价|dānjià|đơn giá
+价格|jiàgé|giá cả
+贵|guì|đắt|太贵了！|Tài guì le!|Đắt quá!
+便宜|piányi|rẻ
+一共|yígòng|tổng cộng|一共多少钱？|Yígòng duōshao qián?|Tổng cộng bao nhiêu tiền?
+汇率|huìlǜ|tỷ giá
+越南盾|Yuènán dùn|đồng Việt Nam (VND)`},
+{k:'linh-kien',n:'Linh kiện điện thoại',d:`
+手机|shǒujī|điện thoại di động
+三星|Sānxīng|Samsung|你有三星的配件吗？|Nǐ yǒu Sānxīng de pèijiàn ma?|Bạn có linh kiện Samsung không?
+配件|pèijiàn|linh kiện, phụ kiện
+型号|xínghào|model, mã máy|什么型号？|Shénme xínghào?|Model gì?
+屏幕|píngmù|màn hình
+屏幕总成|píngmù zǒngchéng|cụm màn hình (màn + cảm ứng liền)
+带框|dài kuàng|có khung (màn kèm sườn)|带框还是不带框？|Dài kuàng háishi bú dài kuàng?|Có khung hay không khung?
+外屏|wàipíng|kính mặt ngoài||||Với máy gập (Fold, Flip), 外屏 là màn hình phụ bên ngoài.
+内屏|nèipíng|màn hình bên trong (phần hiển thị)||||Với máy gập, 内屏 là màn hình chính bên trong.
+触摸|chùmō|cảm ứng
+电池|diànchí|pin|电池是原装的吗？|Diànchí shì yuánzhuāng de ma?|Pin là hàng zin không?
+后盖|hòugài|nắp lưng
+中框|zhōngkuàng|khung sườn, viền máy
+主板|zhǔbǎn|bo mạch chủ (main)
+尾插小板|wěichā xiǎobǎn|bo sạc, cụm chân sạc
+排线|páixiàn|cáp nối (cáp flex)|主板排线|zhǔbǎn páixiàn|cáp nối main
+开机排线|kāijī páixiàn|cáp nút nguồn
+摄像头|shèxiàngtóu|camera|后摄像头|hòu shèxiàngtóu|camera sau
+镜片|jìngpiàn|kính camera|摄像头镜片|shèxiàngtóu jìngpiàn|kính che camera
+听筒|tīngtǒng|loa trong (loa nghe gọi)
+喇叭|lǎba|loa ngoài
+麦克风|màikèfēng|micro (mic)
+卡托|kǎtuō|khay sim
+按键|ànjiàn|nút bấm
+指纹|zhǐwén|vân tay|指纹排线|zhǐwén páixiàn|cáp vân tay
+马达|mǎdá|motor rung
+充电器|chōngdiànqì|củ sạc
+数据线|shùjùxiàn|cáp sạc, cáp dữ liệu
+钢化膜|gānghuàmó|kính cường lực (dán màn)
+手机壳|shǒujīké|ốp lưng
+芯片|xīnpiàn|chip, IC`},
+{k:'chat-luong',n:'Chất lượng & lỗi hàng',d:`
+原装|yuánzhuāng|hàng chính hãng, hàng zin|是原装的吗？|Shì yuánzhuāng de ma?|Có phải hàng zin không?
+全新|quánxīn|mới 100%
+拆机|chāijī|hàng tháo máy|拆机屏|chāijī píng|màn tháo máy
+二手|èrshǒu|hàng đã qua sử dụng
+翻新|fānxīn|hàng làm lại (refurbished)
+后压|hòuyā|ép kính lại (màn zin thay kính)|后压屏|hòuyā píng|màn ép kính
+高仿|gāofǎng|hàng copy loại tốt
+副厂|fùchǎng|hàng không chính hãng (OEM)
+质量|zhìliàng|chất lượng|质量怎么样？|Zhìliàng zěnmeyàng?|Chất lượng thế nào?
+保修|bǎoxiū|bảo hành|保修多久？|Bǎoxiū duō jiǔ?|Bảo hành bao lâu?
+测试|cèshì|test, kiểm tra|发货前都测试过吗？|Fāhuò qián dōu cèshì guo ma?|Trước khi gửi đã test hết chưa?
+不良|bùliáng|lỗi, hàng lỗi|不良率是多少？|Bùliánglǜ shì duōshao?|Tỉ lệ lỗi là bao nhiêu?
+坏了|huài le|hỏng rồi
+不显示|bù xiǎnshì|không lên hình
+触摸不灵|chùmō bù líng|cảm ứng không nhạy
+漏液|lòuyè|chảy mực (màn hình)
+色差|sèchā|lệch màu, sai màu
+坏点|huàidiǎn|điểm chết trên màn
+划痕|huáhén|vết xước
+碎了|suì le|vỡ rồi|屏幕碎了。|Píngmù suì le.|Màn hình vỡ rồi.
+不充电|bù chōngdiàn|không sạc được
+发热|fārè|nóng máy`},
+{k:'mua-ban',n:'Hỏi hàng & mặc cả',d:`
+有货吗|yǒu huò ma|có hàng không?
+现货|xiànhuò|hàng có sẵn|有现货吗？|Yǒu xiànhuò ma?|Có hàng sẵn không?
+没货了|méi huò le|hết hàng rồi
+缺货|quēhuò|khan hàng, thiếu hàng
+到货|dàohuò|hàng về|什么时候到货？|Shénme shíhou dàohuò?|Khi nào hàng về?
+下单|xiàdān|lên đơn, chốt đơn|我现在下单。|Wǒ xiànzài xiàdān.|Tôi lên đơn bây giờ.
+报价|bàojià|báo giá|请给我报个价。|Qǐng gěi wǒ bào ge jià.|Báo giá cho tôi nhé.
+价格表|jiàgébiǎo|bảng giá
+批发|pīfā|bán sỉ|批发价|pīfājià|giá sỉ
+零售|língshòu|bán lẻ
+数量|shùliàng|số lượng
+起订量|qǐdìngliàng|số lượng đặt tối thiểu (MOQ)
+最低价|zuìdījià|giá thấp nhất|最低价多少？|Zuìdījià duōshao?|Giá thấp nhất bao nhiêu?
+便宜一点|piányi yìdiǎn|rẻ hơn chút|再便宜一点吧。|Zài piányi yìdiǎn ba.|Bớt thêm chút đi.
+优惠|yōuhuì|ưu đãi
+打折|dǎzhé|giảm giá, chiết khấu|打九折|dǎ jiǔ zhé|giảm 10%|打九折 nghĩa là trả 90% giá, tức giảm 10%.
+量大|liàng dà|số lượng lớn|量大从优。|Liàng dà cóng yōu.|Lấy nhiều giá tốt hơn.
+样品|yàngpǐn|hàng mẫu
+客户|kèhù|khách hàng
+供应商|gōngyìngshāng|nhà cung cấp
+涨价|zhǎngjià|tăng giá|最近涨价了。|Zuìjìn zhǎngjià le.|Dạo này tăng giá rồi.
+降价|jiàngjià|giảm giá (giá xuống)
+长期合作|chángqī hézuò|hợp tác lâu dài
+考虑一下|kǎolǜ yíxià|suy nghĩ một chút`},
+{k:'thanh-toan',n:'Thanh toán & giao hàng',d:`
+付款|fùkuǎn|thanh toán|怎么付款？|Zěnme fùkuǎn?|Thanh toán thế nào?
+定金|dìngjīn|tiền đặt cọc|先付百分之三十定金。|Xiān fù bǎi fēn zhī sānshí dìngjīn.|Cọc trước 30%.
+全款|quánkuǎn|trả đủ toàn bộ
+尾款|wěikuǎn|tiền còn lại (đợt cuối)
+转账|zhuǎnzhàng|chuyển khoản
+收到|shōudào|nhận được|钱收到了吗？|Qián shōudào le ma?|Đã nhận được tiền chưa?
+发货|fāhuò|gửi hàng, xuất hàng
+快递|kuàidì|chuyển phát nhanh
+物流|wùliú|vận chuyển, logistics
+运费|yùnfèi|phí vận chuyển
+包邮|bāoyóu|miễn phí vận chuyển
+单号|dānhào|mã vận đơn|快递单号|kuàidì dānhào|mã vận đơn chuyển phát
+包装|bāozhuāng|đóng gói, bao bì
+打包|dǎbāo|gói hàng
+地址|dìzhǐ|địa chỉ
+发票|fāpiào|hóa đơn
+退货|tuìhuò|trả hàng
+换货|huànhuò|đổi hàng
+退款|tuìkuǎn|hoàn tiền
+微信|Wēixìn|WeChat|我加你微信。|Wǒ jiā nǐ Wēixìn.|Tôi kết bạn WeChat với bạn.
+支付宝|Zhīfùbǎo|Alipay
+海关|hǎiguān|hải quan
+到了|dào le|đến rồi|货到了。|Huò dào le.|Hàng đến rồi.`},
+{k:'cau-mau',n:'Câu mẫu khi buôn bán',d:`
+老板，在吗？|Lǎobǎn, zài ma?|Chủ shop ơi, có đó không?
+三星A54的屏幕总成有货吗？|Sānxīng A54 de píngmù zǒngchéng yǒu huò ma?|Cụm màn hình Samsung A54 có hàng không?
+这个多少钱一个？|Zhège duōshao qián yí ge?|Cái này bao nhiêu tiền một cái?
+太贵了，便宜一点吧。|Tài guì le, piányi yìdiǎn ba.|Đắt quá, bớt chút đi.
+我要一百个，最低多少钱？|Wǒ yào yìbǎi ge, zuìdī duōshao qián?|Tôi lấy 100 cái, thấp nhất bao nhiêu?
+量大能不能再便宜点？|Liàng dà néng bu néng zài piányi diǎn?|Lấy nhiều thì rẻ thêm được không?
+是原装的还是高仿的？|Shì yuánzhuāng de háishi gāofǎng de?|Hàng zin hay hàng copy?
+带框的多少钱？不带框的呢？|Dài kuàng de duōshao qián? Bú dài kuàng de ne?|Loại có khung bao nhiêu? Còn loại không khung?
+能发实物图给我看看吗？|Néng fā shíwù tú gěi wǒ kànkan ma?|Gửi ảnh thật cho tôi xem được không?
+保修多久？坏了可以换吗？|Bǎoxiū duō jiǔ? Huài le kěyǐ huàn ma?|Bảo hành bao lâu? Hỏng thì đổi được không?
+今天能发货吗？|Jīntiān néng fāhuò ma?|Hôm nay gửi hàng được không?
+我已经付款了，请查一下。|Wǒ yǐjīng fùkuǎn le, qǐng chá yíxià.|Tôi đã thanh toán rồi, kiểm tra giúp nhé.
+请把快递单号发给我。|Qǐng bǎ kuàidì dānhào fā gěi wǒ.|Gửi mã vận đơn cho tôi nhé.
+先付定金，发货前付尾款。|Xiān fù dìngjīn, fāhuò qián fù wěikuǎn.|Cọc trước, trả nốt trước khi gửi hàng.
+这批货有几个不良。|Zhè pī huò yǒu jǐ ge bùliáng.|Lô hàng này có mấy cái bị lỗi.
+不显示，触摸也不灵。|Bù xiǎnshì, chùmō yě bù líng.|Không lên hình, cảm ứng cũng không nhạy.
+帮我打包好一点。|Bāng wǒ dǎbāo hǎo yìdiǎn.|Gói hàng kỹ giúp tôi.
+请稍等。|Qǐng shāo děng.|Vui lòng đợi chút.
+好的，就这么定了。|Hǎo de, jiù zhème dìng le.|OK, chốt vậy nhé.
+我考虑一下，再联系你。|Wǒ kǎolǜ yíxià, zài liánxì nǐ.|Tôi suy nghĩ chút rồi liên hệ lại.
+我们长期合作吧。|Wǒmen chángqī hézuò ba.|Mình hợp tác lâu dài nhé.
+可以发一下价格表吗？|Kěyǐ fā yíxià jiàgébiǎo ma?|Gửi bảng giá được không?`}
+],en:[
+{k:'hop',n:'Họp & daily standup',d:`
+Yesterday I worked on the login API.|Hôm qua tôi làm API đăng nhập.
+Today I'll continue with the unit tests.|Hôm nay tôi tiếp tục viết unit test.
+I'm blocked by the database migration.|Tôi đang bị kẹt vì chờ migration database.||blocked by: phải chờ việc khác xong mới làm tiếp được.
+Any blockers?|Có vướng mắc gì không?
+I'll finish it by EOD.|Tôi sẽ xong trước cuối ngày.||EOD = end of day.
+What's the ETA?|Dự kiến khi nào xong?||ETA: thời gian dự kiến hoàn thành (estimated time of arrival).
+Can you hear me?|Bạn nghe tôi rõ không?
+You're on mute.|Bạn đang tắt mic.
+Let me share my screen.|Để tôi chia sẻ màn hình.
+Sorry, could you repeat that?|Xin lỗi, bạn nhắc lại được không?
+Could you speak a little slower?|Bạn nói chậm lại chút được không?
+Just to confirm, the deadline is Friday?|Xác nhận lại, hạn chót là thứ Sáu đúng không?
+Let's take this offline.|Việc này mình bàn riêng sau nhé.||Không bàn tiếp trong cuộc họp chung để khỏi mất thời gian mọi người.
+I'll get back to you on that.|Việc đó tôi sẽ phản hồi bạn sau.
+I'm on it.|Tôi đang xử lý việc đó.
+Let's sync up tomorrow.|Mai mình trao đổi lại nhé.
+My connection is unstable.|Mạng của tôi đang chập chờn.
+I have a hard stop at 5.|Tôi phải dừng đúng 5 giờ.||hard stop: giờ bắt buộc phải kết thúc.`},
+{k:'dev',n:'Code & công việc dev',d:`
+LGTM|ổn rồi, duyệt được||Looks good to me. Hay viết khi approve pull request.
+nit|góp ý nhỏ, không bắt buộc sửa|nit: rename this variable to userId.
+Could you add a unit test for this?|Bạn thêm unit test cho chỗ này được không?
+This might cause a race condition.|Chỗ này có thể gây race condition.
+Please rebase on main.|Hãy rebase lên nhánh main.
+merge conflict|xung đột khi merge
+I can't reproduce the bug.|Tôi không tái hiện được lỗi.
+root cause|nguyên nhân gốc|We found the root cause of the crash.
+workaround|cách xử lý tạm thời|There's a workaround until the fix is released.
+hotfix|bản vá khẩn cấp
+roll back|quay lại phiên bản trước|We need to roll back the release.
+deploy to production|triển khai lên môi trường thật||production: môi trường người dùng thật đang dùng.
+requirement|yêu cầu nghiệp vụ
+estimate|ước lượng thời gian, công sức|My estimate is three days.
+priority|độ ưu tiên
+scope|phạm vi công việc|This is out of scope for this sprint.
+edge case|trường hợp biên, hiếm gặp
+backward compatible|tương thích ngược
+deprecated|không còn khuyến khích dùng, sắp bị bỏ
+bottleneck|điểm nghẽn
+escalate|báo lên cấp trên|If it's not fixed today, we'll escalate it.
+stakeholder|bên liên quan (người có quyền lợi trong dự án)
+Could you walk me through the code?|Bạn giải thích từng bước đoạn code giúp tôi nhé?
+It works on my machine.|Trên máy tôi chạy bình thường mà.||Câu đùa quen thuộc của dev khi lỗi chỉ xảy ra ở máy người khác.`},
+{k:'email',n:'Email & tin nhắn',d:`
+Please find attached the report.|Gửi kèm theo đây là báo cáo.
+Gentle reminder|nhắc nhẹ (lịch sự)|Gentle reminder: please review my PR.
+Just following up on my last email.|Tôi hỏi lại về email trước.
+Thanks in advance.|Cảm ơn trước nhé.
+Noted.|Đã ghi nhận.
+Sure, will do.|Được, tôi sẽ làm.
+Could you please clarify this requirement?|Bạn làm rõ giúp yêu cầu này được không?
+Sorry for the late reply.|Xin lỗi vì trả lời muộn.
+Let me know if you have any questions.|Có câu hỏi gì cứ báo tôi.
+I'll be on leave tomorrow.|Mai tôi nghỉ phép.
+Ping me if you need anything.|Cần gì cứ nhắn tôi.
+FYI|để bạn biết (for your information)
+ASAP|càng sớm càng tốt (as soon as possible)
+WFH|làm việc tại nhà (work from home)
+OOO|vắng mặt, đang nghỉ (out of office)`},
+{k:'india',n:'Tiếng Anh kiểu Ấn Độ',d:`
+Please do the needful.|Làm giúp những việc cần thiết nhé.||Rất phổ biến ở Ấn Độ, nghĩa là "xử lý việc này giúp tôi".
+Kindly revert.|Vui lòng phản hồi.||revert ở đây là trả lời email, không phải revert code.
+prepone|dời lên sớm hơn|Can we prepone the call to 3 PM?|Ngược với postpone.
+I have a doubt.|Tôi có câu hỏi.||doubt ở đây là question, không phải nghi ngờ.
+out of station|đi vắng, không ở thành phố|He is out of station this week.
+today itself|ngay trong hôm nay|I'll send it today itself.
+same to same|giống y hệt
+updation|việc cập nhật||Nghĩa như update; ít dùng ngoài Ấn Độ.
+discuss about|thảo luận về||Tiếng Anh chuẩn là "discuss the plan", không cần about.
+PFA|gửi kèm file (please find attached)
+Tell me.|Tôi nghe đây, bạn nói đi.||Hay dùng khi bắt máy: "Haan, tell me."
+Shall we connect at 4?|Mình gọi nhau lúc 4 giờ nhé?||connect ở đây là gọi điện hoặc họp nhanh.
+I did it yesterday only.|Tôi làm từ hôm qua rồi mà.||"only" ở cuối câu để nhấn mạnh.
+You'll join the call, na?|Bạn sẽ vào cuộc gọi chứ nhỉ?||"na?" ở cuối câu giống "nhé?", "phải không?".
+lakh|100.000 (một trăm nghìn)|5 lakh = 500,000|Người Ấn viết 5,00,000.
+crore|10.000.000 (mười triệu)|1 crore = 100 lakh
+passed out|tốt nghiệp|I passed out of college in 2019.|Không phải "ngất xỉu".`}
+]};
+
+const SCN={zh:[
+['Hỏi người bán xem cụm màn hình Samsung A54 có hàng sẵn không.','老板，三星A54的屏幕总成有现货吗？','Lǎobǎn, Sānxīng A54 de píngmù zǒngchéng yǒu xiànhuò ma?'],
+['Hỏi giá một cái, và nếu lấy 50 cái thì mỗi cái bao nhiêu.','一个多少钱？要五十个的话，多少钱一个？','Yí ge duōshao qián? Yào wǔshí ge de huà, duōshao qián yí ge?'],
+['Mặc cả: giá đắt quá, bạn lấy số lượng lớn nên muốn rẻ hơn.','太贵了，我要的量比较大，能便宜一点吗？','Tài guì le, wǒ yào de liàng bǐjiào dà, néng piányi yìdiǎn ma?'],
+['Hỏi hàng là zin hay copy, và bảo hành bao lâu.','是原装的还是高仿的？保修多久？','Shì yuánzhuāng de háishi gāofǎng de? Bǎoxiū duō jiǔ?'],
+['Báo lô hàng có 3 màn hình không lên hình, hỏi có đổi được không.','这批货有三个屏幕不显示，可以换吗？','Zhè pī huò yǒu sān ge píngmù bù xiǎnshì, kěyǐ huàn ma?'],
+['Hỏi khi nào gửi hàng, và nhờ gửi mã vận đơn sau khi gửi.','什么时候发货？发货后请把快递单号发给我。','Shénme shíhou fāhuò? Fāhuò hòu qǐng bǎ kuàidì dānhào fā gěi wǒ.'],
+['Báo bạn đã chuyển tiền cọc, nhờ người bán kiểm tra.','我已经转了定金，请查一下。','Wǒ yǐjīng zhuǎn le dìngjīn, qǐng chá yíxià.'],
+['Nhờ gửi ảnh thật và video test trước khi gửi hàng.','发货前能发实物图和测试视频给我看看吗？','Fāhuò qián néng fā shíwù tú hé cèshì shìpín gěi wǒ kànkan ma?'],
+['Hỏi số lượng đặt tối thiểu và giá sỉ của pin Samsung S23.','三星S23的电池起订量是多少？批发价多少？','Sānxīng S23 de diànchí qǐdìngliàng shì duōshao? Pīfājià duōshao?'],
+['Nói bạn cần suy nghĩ thêm và sẽ liên hệ lại vào ngày mai.','我考虑一下，明天再联系你。','Wǒ kǎolǜ yíxià, míngtiān zài liánxì nǐ.']
+],en:[
+['Báo cáo daily: hôm qua sửa bug thanh toán, hôm nay viết unit test, đang chờ quyền truy cập server staging.',"Yesterday I fixed the payment bug. Today I'm writing unit tests. I'm blocked on staging access. Could someone grant it?"],
+['Xin dời cuộc họp sang 3 giờ chiều vì bạn bị trùng lịch.','I have a conflict at that time. Could we move the meeting to 3 PM?'],
+['Nhắn cho lead: task sẽ trễ 1 ngày vì API bên thứ ba đang lỗi.',"Quick update: this task will be delayed by one day because the third-party API is down. I'll keep you posted."],
+['Góp ý PR một cách lịch sự: hàm quá dài, đề nghị tách nhỏ và thêm test.','This function is quite long. Could we split it into smaller functions and add a few unit tests?'],
+['Trong cuộc gọi bạn nghe không rõ, nhờ người kia nói chậm và nhắc lại.','Sorry, the audio is breaking up. Could you please repeat that a bit more slowly?'],
+['Viết tin nhắn xin nghỉ phép thứ Sáu này.',"Hi, I'd like to take leave this Friday for personal reasons. I'll hand over my tasks before then."],
+['Hỏi lại requirement: màn hình này có cần hỗ trợ dark mode không?','Just to clarify: does this screen need to support dark mode?'],
+['Đồng nghiệp viết "Kindly revert by EOD". Trả lời rằng bạn sẽ gửi kết quả trước 6 giờ chiều nay.',"Sure, I'll share the results by 6 PM today."],
+['Giải thích bạn không tái hiện được lỗi, xin thêm log và các bước tái hiện.',"I couldn't reproduce the issue on my side. Could you share the logs and the steps to reproduce it?"],
+['Đề xuất bàn riêng một vấn đề kỹ thuật sau cuộc họp để không làm mất thời gian mọi người.',"Let's take this offline so we don't hold everyone up. I'll set up a quick call after this."]
+]};
+
+const CARDS=[],BY={},ORDER={zh:[],en:[]},TN={};
+for(const tr of ['zh','en']){
+  const lists=T[tr].map(t=>{TN[t.k]=t.n;return t.d.trim().split('\n').map(l=>{
+    const a=l.trim().split('|');
+    const c=tr==='zh'?{f:a[0],p:a[1],v:a[2],ex:a[3],exp:a[4],exv:a[5],note:a[6]}:{f:a[0],v:a[1],ex:a[2],note:a[3]};
+    c.tr=tr;c.tp=t.k;c.id=(tr==='zh'?'z':'e')+hash(c.f);
+    c.s=tr==='zh'?/[，。？！]/.test(c.f):(/[.?!]$/.test(c.f)&&c.f.includes(' '));
+    return c}).filter(c=>c.f&&c.v&&!BY[c.id]&&(BY[c.id]=c))});
+  lists.forEach(l=>CARDS.push(...l));
+  const mx=Math.max(...lists.map(l=>l.length));
+  for(let i=0;i<mx;i++)for(const l of lists)if(l[i])ORDER[tr].push(l[i]);
+}
+
+/* Lưu trữ */
+const LK='hoc-moi-ngay.v1',SK='hoc-moi-ngay.ses',TK='hoc-moi-ngay.tr';
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const DEF={newPer:5,rate:0.9,voice:'auto',pin:true,auto:true,focus:{zh:'',en:''}};
+const S={cards:{},meta:{days:{},set:{...DEF,focus:{...DEF.focus}},t:0,st:0}};
+{const sv=ls.get(LK);if(sv&&typeof sv==='object'){S.cards=sv.cards||{};const m=sv.meta||{};S.meta.days=m.days||{};S.meta.t=m.t||0;S.meta.st=m.st||0;S.meta.set={...DEF,...(m.set||{}),focus:{...DEF.focus,...(m.set&&m.set.focus||{})}}}}
+const save=()=>ls.set(LK,S);
+const V={tr:'zh',view:'hoc',ses:{},sc:{zh:0,en:0},vf:{zh:'',en:''},sync:0,sst:0,inter:false};
+const persist=()=>ls.set(SK,V.ses);
+let DB=null,TTS=null,SAMPLE=null,metaTimer=0,wq=Promise.resolve();
+const write=fn=>{wq=wq.then(fn).catch(()=>{})};
+function putCard(id){if(!DB)return;write(()=>{const st=S.cards[id],d=DB.db.doc(DB.base+'/'+id);return st?d.set({...st,id}):d.delete()})}
+function putMeta(){
+  S.meta.t=Date.now();
+  const cut=addD(today(),-400);for(const k of Object.keys(S.meta.days))if(k<cut)delete S.meta.days[k];
+  save();if(!DB)return;
+  clearTimeout(metaTimer);metaTimer=setTimeout(()=>{const m=JSON.parse(JSON.stringify(S.meta));write(()=>DB.db.doc(DB.base+'/meta').set(m))},1500);
+}
+const day=()=>{const k=today();return S.meta.days[k]||(S.meta.days[k]={n:0,s:0})};
+function streak(){let k=today(),n=0;if(!(S.meta.days[k]&&S.meta.days[k].n>0))k=addD(k,-1);while(S.meta.days[k]&&S.meta.days[k].n>0){n++;k=addD(k,-1)}return n}
+
+/* Đọc phát âm */
+let voices=[],sayTok=0;
+const loadV=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(e){}};
+if('speechSynthesis' in window){loadV();try{speechSynthesis.addEventListener('voiceschanged',loadV)}catch(e){}}
+function bVoice(tr){
+  const re=tr==='zh'?/^zh[-_](CN|Hans)/i:/^en[-_](US|GB)/i,c=voices.filter(v=>re.test(v.lang));
+  return c.find(v=>/natural|online|google|xiaoxiao|aria|jenny/i.test(v.name))||c[0]||voices.find(v=>v.lang.toLowerCase().startsWith(tr))||null;
+}
+const canSay=()=>!!TTS||('speechSynthesis' in window);
+async function say(text,tr){
+  if(!text)return;const my=++sayTok,rate=+S.meta.set.rate||0.9;
+  if(TTS&&S.meta.set.voice!=='browser'){
+    try{await TTS.speak(text,{language:tr==='zh'?'zh-CN':'en',rate:Math.max(0.7,rate)});return}
+    catch(e){const c=e&&e.code;if(my!==sayTok||c==='viewer_stopped'||c==='busy'||c==='rate_limited')return;if(c==='not_granted')TTS=null}
+  }
+  if(!('speechSynthesis' in window))return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=tr==='zh'?'zh-CN':'en-US';const v=bVoice(tr);if(v)u.voice=v;u.rate=rate;speechSynthesis.speak(u)}catch(e){}
+}
+
+/* Lịch ôn */
+function nextDays(id,r){const b=(S.cards[id]&&S.cards[id].b)||0;if(r===0)return 1;if(r===1)return Math.max(1,Math.round(IV[Math.max(1,b)]/2));if(r===2)return IV[Math.min(8,b+1)];return IV[Math.min(8,b+2)]}
+const dl=n=>n<30?n+' ngày':Math.round(n/30)+' tháng';
+function grade(id,r){
+  const st=S.cards[id]||{b:0,n:0,l:0},days=nextDays(id,r);
+  st.b=r===0?1:r===1?Math.max(1,st.b||0):Math.min(8,(st.b||0)+(r===2?1:2));
+  if(r===0)st.l=(st.l||0)+1;
+  st.d=addD(today(),days);st.n=(st.n||0)+1;st.t=Date.now();
+  S.cards[id]=st;save();putCard(id);
+}
+function introduce(id){
+  if(S.cards[id])return;
+  S.cards[id]={b:0,d:today(),n:0,l:0,t:Date.now()};
+  const d=day(),k=BY[id].tr+'n';d[k]=(d[k]||0)+1;save();putCard(id);putMeta();
+}
+function mode(c){
+  const b=(S.cards[c.id]&&S.cards[c.id].b)||0,sp=canSay();
+  return b<=2?pick(['mcq','mcq','recall',sp?'listen':'mcq',c.s?'rev':'recall']):pick(['recall','rev',sp?'listen':'recall','mcqr']);
+}
+function newCards(tr){
+  const f=S.meta.set.focus[tr];let l=ORDER[tr].filter(c=>!S.cards[c.id]);
+  if(f){const a=l.filter(c=>c.tp===f);if(a.length)l=a.concat(l.filter(c=>c.tp!==f))}
+  return l;
+}
+function build(tr,kind){
+  const td=today(),cs=CARDS.filter(c=>c.tr===tr);let q=[];
+  if(kind==='rev')q=shuf(cs.filter(c=>S.cards[c.id]&&S.cards[c.id].b>0)).slice(0,10).map(c=>({id:c.id,m:mode(c),x:1}));
+  else{
+    if(!kind)q=shuf(cs.filter(c=>S.cards[c.id]&&S.cards[c.id].d<=td).sort((a,b)=>S.cards[a.id].d<S.cards[b.id].d?-1:1).slice(0,20)).map(c=>({id:c.id,m:mode(c)}));
+    const nn=kind==='new'?5:Math.max(0,(+S.meta.set.newPer||5)-(day()[tr+'n']||0));
+    const nw=newCards(tr).slice(0,nn),nq=[];
+    nw.forEach((c,k)=>{nq.push({id:c.id,m:'intro'});if(k)nq.push({id:nw[k-1].id,m:'check'})});
+    if(nw.length)nq.push({id:nw[nw.length-1].id,m:'check'});
+    const out=[];let a=0,b=0;
+    while(a<nq.length||b<q.length)out.push(b>=q.length||(a<nq.length&&a/nq.length<=b/q.length)?nq[a++]:q[b++]);
+    q=out;
+  }
+  return {tr,date:td,q,i:0,n:0,ok:0,kind:kind||'day'};
+}
+const requeue=(s,it)=>s.q.splice(Math.min(s.q.length,s.i+4),0,{...it,x:1});
+function tick(){
+  const s=V.ses[V.tr],now=Date.now(),d=day();
+  d.n=(d.n||0)+1;d.s=((d.s||0)+Math.min(60,Math.max(3,(now-(s.last||now-15000))/1000)))|0;s.last=now;putMeta();
+}
+const fresh=s=>!!s&&s.kind==='day'&&s.i===0&&!s.n;
+
+/* Giao diện bài học */
+const sz=c=>{const n=[...c.f].length;return c.tr==='zh'?(n<=3?'xl':n<=6?'l':n<=12?'':'s'):(n<=8?'xl':n<=26?'':'s')};
+const face=(c,pin=true)=>c.tr==='zh'?`<div class="hz ${sz(c)}" lang="zh-CN">${esc(c.f)}</div>${pin?`<div class="py">${esc(c.p)}</div>`:''}`:`<div class="enf ${sz(c)}" lang="en">${esc(c.f)}</div>`;
+const LBL={intro:'Từ mới',check:'Kiểm tra nhanh',mcq:'Chọn nghĩa đúng',mcqr:'Chọn cách nói đúng',listen:'Nghe và chọn nghĩa',recall:'Nhớ lại nghĩa',rev:'Tự nói ra'};
+function optsFor(it,c){
+  if(!it.o){
+    const key=it.m==='mcqr'?'f':'v',pool=CARDS.filter(x=>x.tr===c.tr&&x.id!==c.id&&x.s===c.s&&x[key]!==c[key]);
+    const out=[],seen=new Set([c[key]]);
+    for(const x of shuf(pool.filter(x=>x.tp===c.tp)).concat(shuf(pool.filter(x=>x.tp!==c.tp)))){if(out.length>=3)break;if(!seen.has(x[key])){seen.add(x[key]);out.push(x.id)}}
+    it.o=shuf([c.id,...out]);
+  }
+  return it.o;
+}
+function metro(s,label,c){
+  const n=s.q.length,pct=Math.min(100,(s.i+.5)/n*100);
+  return `<div class="metro ${n>24?'many':''}" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${s.i}"><span class="fill" style="width:${pct}%"></span>${s.q.map((_,k)=>`<i class="${k<s.i?'d':k===s.i?'c':''}"></i>`).join('')}</div>
+  <div class="mline"><b>${s.i+1} / ${n}</b><span>${esc(label)}</span><span>${esc(TN[c.tp])}</span></div>`;
+}
+const rateHTML=(c,it)=>`<div class="rate">${['Quên','Khó','Nhớ','Dễ'].map((l,r)=>`<button class="r${r}" data-rate="${r}">${l}<small>${it.x?`phím ${r+1}`:dl(nextDays(c.id,r))}</small></button>`).join('')}</div>`;
+function renderStage(){
+  const s=V.ses[V.tr],el=$('#stage');
+  if(!s||s.i>=s.q.length){el.innerHTML=doneHTML(s);return}
+  const it=s.q[s.i],c=BY[it.id];
+  if(!c){s.i++;return renderStage()}
+  const zh=c.tr==='zh',lang=zh?'tiếng Trung':'tiếng Anh',m=it.m;
+  const sp=(k='f')=>`<button class="spk" data-say="${c.id}:${k}" aria-label="Nghe">${SPK}</button>`;
+  const front=(pin=true)=>`<div class="front"><div>${face(c,pin)}</div>${sp()}</div>`;
+  const mean=`<div class="mean">${esc(c.v)}</div>`;
+  const exb=c.ex?`<div class="ex"><div class="exr"><span class="${zh?'exz':'exe'}" lang="${zh?'zh-CN':'en'}">${esc(c.ex)}</span>${sp('ex')}</div>${c.exp?`<div class="py">${esc(c.exp)}</div>`:''}${c.exv?`<div class="exv">${esc(c.exv)}</div>`:''}</div>`:'';
+  const note=c.note?`<p class="note">${esc(c.note)}</p>`:'';
+  const nextB='<button class="pri" data-act="next">Tiếp tục <kbd>Space</kbd></button>';
+  const revB='<button class="pri" data-act="reveal">Hiện đáp án <kbd>Space</kbd></button>';
+  let body='',act='';
+  if(m==='intro'){body=front()+mean+exb+note;act=nextB}
+  else if(m==='recall'){
+    const pin=S.meta.set.pin||!zh;body=front(pin);
+    if(it.r){body+=(pin?'':`<div class="py">${esc(c.p)}</div>`)+mean+exb+note;act=rateHTML(c,it)}
+    else{body+='<p class="hint">Nghĩ xem nghĩa là gì, rồi lật thẻ để so.</p>';act=revB}
+  }else if(m==='rev'){
+    body=`<p class="ask">Nói bằng ${lang}:</p><div class="mean big">${esc(c.v)}</div>`;
+    if(it.r){body+=front()+exb+note;act=rateHTML(c,it)}
+    else{body+='<p class="hint">Nói thành tiếng trước, rồi lật thẻ để so.</p>';act=revB}
+  }else{
+    const o=optsFor(it,c);
+    body=m==='listen'?`<div class="front"><button class="spk big" data-say="${c.id}:f" aria-label="Nghe lại">${SPK}</button><span class="hint">Bấm để nghe lại</span></div>`
+      :m==='mcqr'?`<p class="ask">Chọn cách nói bằng ${lang}:</p><div class="mean big">${esc(c.v)}</div>`:front();
+    body+=`<div class="opts">${o.map((id,k)=>{const x=BY[id];let cl='opt';if(it.p){if(id===c.id)cl+=' ok';else if(id===it.p)cl+=' no'}
+      const lab=m==='mcqr'?(zh?`<span class="oz" lang="zh-CN">${esc(x.f)}</span><small>${esc(x.p)}</small>`:esc(x.f)):esc(x.v);
+      return `<button class="${cl}" data-opt="${id}" ${it.p?'disabled':''}><span class="k">${k+1}</span><span class="ot">${lab}</span></button>`}).join('')}</div>`;
+    if(it.p){
+      const ok=it.p===c.id;
+      body+=`<p class="fb ${ok?'ok':'no'}">${ok?'Chính xác!':it.x?'Chưa đúng.':'Chưa đúng. Thẻ này sẽ quay lại ngay trong bài.'}</p>`+(m==='listen'?front():m==='mcqr'?'':'')+exb+note;
+      act=nextB;
+    }
+  }
+  el.innerHTML=`<div class="card">${metro(s,m==='intro'&&c.s?'Câu mới':LBL[m],c)}<div class="body">${body}</div><div class="acts">${act}</div></div>`;
+}
+function doneHTML(s){
+  const tr=V.tr,other=tr==='zh'?'en':'zh',n=s?s.n:0,acc=n?Math.round(s.ok/n*100):0;
+  const learned=CARDS.some(c=>c.tr===tr&&S.cards[c.id]&&S.cards[c.id].b>0),left=newCards(tr).length;
+  const empty=!s||!s.q.length;
+  return `<div class="card done">
+    <svg class="term" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="38" fill="none" stroke="var(--tc)" stroke-width="10"/><path d="M27 45l12 12 23-25" fill="none" stroke="var(--tc)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2>${empty?'Hôm nay không còn thẻ nào đến hạn':'Xong bài rồi!'}</h2>
+    <p class="sub">${n?`${n} câu trả lời · đúng ${acc}% · chuỗi ${streak()} ngày`:'Bạn có thể học thêm, luyện câu, hoặc chuyển sang phần kia.'}</p>
+    <div class="next">
+      ${left?'<button class="pri" data-act="more-new">Học thêm 5 từ mới</button>':''}
+      ${learned?'<button data-act="more-rev">Ôn ngẫu nhiên 10 thẻ</button>':''}
+      <a class="btn" href="#luyen">Luyện câu với Claude</a>
+      <button data-act="other">Sang ${other==='zh'?'tiếng Trung':'tiếng Anh'}</button>
+    </div></div>`;
+}
+function renderToday(){
+  const s=V.ses[V.tr];
+  if(!s||s.i>=s.q.length){$('#today').textContent='Phần '+(V.tr==='zh'?'tiếng Trung':'tiếng Anh')+' hôm nay đã xong.';return}
+  const nw=s.q.filter(x=>x.m==='intro').length,rv=s.q.filter(x=>x.m!=='intro'&&x.m!=='check'&&(!x.x||s.kind==='rev')).length,left=s.q.length-s.i;
+  $('#today').textContent=(s.kind==='day'?'Bài hôm nay: ':'Học thêm: ')+[rv?rv+' thẻ ôn':'',nw?nw+' từ mới':''].filter(Boolean).join(' · ')+` · còn khoảng ${Math.max(1,Math.ceil(left*20/60))} phút`;
+}
+const SYNC=['Tiến độ đang lưu trên trình duyệt này.','Tiến độ lưu vào tài khoản Claude của bạn, mở trên máy khác vẫn còn.','Đang đồng bộ tiến độ…','Đồng bộ đang chậm; tiến độ vẫn được lưu trên máy này.'];
+function renderSide(){
+  const tr=V.tr,td=today(),d=S.meta.days[td]||{},f=S.meta.set.focus[tr],cs=CARDS.filter(c=>c.tr===tr);
+  const cnt=Array(9).fill(0);let learned=0;
+  for(const c of cs){const x=S.cards[c.id];if(x){learned++;cnt[Math.min(8,x.b||0)]++}}
+  const days=[...Array(14)].map((_,k)=>(S.meta.days[addD(td,k-13)]||{}).n||0),mx=Math.max(10,...days);
+  const tps=T[tr].map(t=>{const l=cs.filter(c=>c.tp===t.k);return {t,n:l.filter(c=>S.cards[c.id]).length,all:l.length}});
+  $('#side').innerHTML=`
+  <div><div class="big">${streak()}</div><div class="sub2">ngày học liên tiếp</div>
+    <div class="today2"><span>Hôm nay: ${d.n||0} lượt · ${Math.round((d.s||0)/60)} phút</span>
+    ${['zh','en'].map(t=>`<span class="dot ${d[t+'d']?'on':''}">${t==='zh'?'Tiếng Trung':'Tiếng Anh'}: ${d[t+'d']?'đã xong':'chưa xong'}</span>`).join('')}</div></div>
+  <div><h3>14 ngày qua</h3><div class="bars">${days.map(n=>`<span class="${n?'':'z'}" style="height:${n?Math.max(6,n/mx*100):3}%" title="${n} lượt"></span>`).join('')}</div><div class="bx"><span>2 tuần trước</span><span>Hôm nay</span></div></div>
+  <div><h3>Lộ trình ghi nhớ · ${learned}/${cs.length} thẻ đã gặp</h3>
+    <div class="line">${[1,2,3,4,5,6,7,8].map(b=>`<div><b>${cnt[b]||''}</b><i></i><span>${IV[b]}</span></div>`).join('')}</div>
+    <p class="small">Số thẻ ở mỗi chặng; dưới là số ngày tới lần ôn tiếp.</p></div>
+  <div><h3>Từ mới lấy từ chủ đề</h3><div class="tps">
+    <button class="tp" data-focus="" aria-pressed="${!f}"><span>Tất cả, xen kẽ</span><em>${learned}/${cs.length}</em></button>
+    ${tps.map(({t,n,all})=>`<button class="tp" data-focus="${t.k}" aria-pressed="${f===t.k}"><span>${esc(t.n)}</span><em>${n}/${all}</em><span class="bar"><i style="width:${n/all*100}%"></i></span></button>`).join('')}
+  </div></div>
+  <p class="small">${SYNC[V.sync]}</p>`;
+}
+function renderHead(){
+  document.body.className=V.tr;
+  $('#t-zh').setAttribute('aria-pressed',V.tr==='zh');$('#t-en').setAttribute('aria-pressed',V.tr==='en');
+  $('#streakTop').textContent='Chuỗi '+streak()+' ngày';
+}
+
+/* Hành động */
+function speakCur(){
+  const s=V.ses[V.tr],it=s&&s.q[s.i];if(!it)return;const c=BY[it.id];if(!c)return;
+  if(it.m==='listen')return say(c.f,c.tr);
+  if(S.meta.set.auto&&['intro','recall','mcq','check'].includes(it.m))say(c.f,c.tr);
+}
+function refreshHoc(){persist();renderStage();renderToday();renderSide();renderHead()}
+function next(){
+  const s=V.ses[V.tr],it=s&&s.q[s.i];if(!it)return;
+  if(it.m==='intro'){introduce(it.id);tick()}
+  s.i++;
+  if(s.i>=s.q.length){day()[V.tr+'d']=1;putMeta()}
+  refreshHoc();speakCur();
+}
+function reveal(){
+  const s=V.ses[V.tr],it=s&&s.q[s.i];if(!it||it.r)return;it.r=1;persist();renderStage();
+  if(it.m==='rev'&&S.meta.set.auto)say(BY[it.id].f,V.tr);
+}
+function choose(id){
+  const s=V.ses[V.tr],it=s&&s.q[s.i];
+  if(!it||it.p||!['mcq','mcqr','listen','check'].includes(it.m))return;
+  it.p=id;const ok=id===it.id,c=BY[it.id];tick();s.n++;if(ok)s.ok++;
+  if(!it.x){if(ok)grade(it.id,2);else{grade(it.id,0);requeue(s,{id:it.id,m:it.m==='check'?'mcq':'recall'})}}
+  refreshHoc();if(it.m==='mcqr'&&S.meta.set.auto)say(c.f,c.tr);
+}
+function rate(r){
+  const s=V.ses[V.tr],it=s&&s.q[s.i];
+  if(!it||!it.r||!(it.m==='recall'||it.m==='rev'))return;
+  tick();s.n++;if(r>=2)s.ok++;
+  if(!it.x){grade(it.id,r);if(r===0)requeue(s,{id:it.id,m:'mcq'})}
+  next();
+}
+function setTrack(tr){
+  V.tr=tr==='en'?'en':'zh';ls.set(TK,V.tr);
+  const s=V.ses[V.tr];if(!s||s.date!==today())V.ses[V.tr]=build(V.tr);
+  persist();renderHead();renderView();
+}
+function act(a){
+  const tr=V.tr;
+  if(a==='next')next();
+  else if(a==='reveal')reveal();
+  else if(a==='more-new'||a==='more-rev'){V.ses[tr]=build(tr,a==='more-new'?'new':'rev');refreshHoc();speakCur()}
+  else if(a==='other')setTrack(tr==='zh'?'en':'zh');
+}
+document.addEventListener('click',e=>{
+  V.inter=true;
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.say){const [id,k]=d.say.split(':'),c=BY[id];if(c)say(c[k],c.tr);return}
+  if(d.tr){setTrack(d.tr);return}
+  if(d.opt){choose(d.opt);return}
+  if(d.rate){rate(+d.rate);return}
+  if(d.focus!==undefined){S.meta.set.focus[V.tr]=d.focus;S.meta.st=Date.now();putMeta();if(fresh(V.ses[V.tr]))V.ses[V.tr]=build(V.tr);refreshHoc();return}
+  if(d.vf!==undefined){V.vf[V.tr]=d.vf;renderVocab();return}
+  if(d.act)act(d.act);
+});
+addEventListener('keydown',e=>{
+  if(V.view!=='hoc'||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select'))return;
+  const s=V.ses[V.tr],it=s&&s.q[s.i];if(!it)return;
+  if(e.key===' '||e.key==='Enter'){
+    if(e.key==='Enter'&&e.target.tagName==='BUTTON')return;
+    e.preventDefault();V.inter=true;
+    if(it.m==='intro'||it.p)next();else if((it.m==='recall'||it.m==='rev')&&!it.r)reveal();
+    return;
+  }
+  const n='1234'.indexOf(e.key);if(n<0)return;
+  if(['mcq','mcqr','listen','check'].includes(it.m)&&!it.p){const o=it.o||[];if(o[n])choose(o[n])}
+  else if(it.r&&(it.m==='recall'||it.m==='rev'))rate(n);
+});
+
+/* Luyện câu với Claude */
+let ctrl=null;
+function renderPractice(){
+  const tr=V.tr,L=SCN[tr],k=V.sc[tr]%L.length;
+  $('#pnum').textContent=`Tình huống ${k+1}/${L.length}`;
+  $('#plang').textContent=tr==='zh'?'tiếng Trung (chữ Hán hoặc pinyin đều được)':'tiếng Anh';
+  $('#psit').textContent=L[k][0];
+  $('#ans').placeholder=tr==='zh'?'Ví dụ: 老板，… hoặc gõ pinyin: laoban, …':'Type your answer in English…';
+  $('#ans').lang=tr==='zh'?'zh-CN':'en';
+  $('#grade').hidden=!SAMPLE;
+  $('#pnote').textContent=SAMPLE?'':V.sst===2?'Chấm tự động cần mở trang này trong Claude. Bạn vẫn có thể tự so với câu mẫu.':'Đang kết nối với Claude…';
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function sayBlock(title,text,py,tr){
+  const d=el('div','rb');d.append(el('h4',null,title));
+  const row=el('div','rrow'),p=el('p',null,text);if(tr==='zh')p.lang='zh-CN';
+  const b=el('button','spk');b.innerHTML=SPK;b.setAttribute('aria-label','Nghe');b.addEventListener('click',()=>say(text,tr));
+  row.append(p,b);d.append(row);if(py)d.append(el('p','py',py));return d;
+}
+function newScenario(step){V.sc[V.tr]=(V.sc[V.tr]+step+SCN[V.tr].length)%SCN[V.tr].length;$('#ans').value='';ctrl&&ctrl.abort();
+  $('#pres').replaceChildren(el('div','empty','Kết quả chấm và câu mẫu sẽ hiện ở đây, kèm nút nghe phát âm.'));renderPractice()}
+$('#pprev').addEventListener('click',()=>newScenario(-1));
+$('#pnext').addEventListener('click',()=>newScenario(1));
+$('#showref').addEventListener('click',()=>{
+  const tr=V.tr,sc=SCN[tr][V.sc[tr]%SCN[tr].length];
+  $('#pres').replaceChildren(sayBlock('Câu mẫu',sc[1],sc[2]||'',tr),el('p','small','Có nhiều cách nói đúng; đây là một cách tự nhiên. Nghe rồi đọc theo 2–3 lần.'));
+});
+$('#grade').addEventListener('click',async()=>{
+  const tr=V.tr,sc=SCN[tr][V.sc[tr]%SCN[tr].length],ans=$('#ans').value.trim();
+  if(!ans){$('#pnote').textContent='Gõ câu của bạn trước đã.';$('#ans').focus();return}
+  if(!SAMPLE)return;
+  ctrl&&ctrl.abort();ctrl=new AbortController();const my=ctrl;
+  $('#pnote').textContent='';$('#pres').replaceChildren(el('div','empty','Claude đang chấm…'));
+  const zh=tr==='zh',L=zh?'Mandarin Chinese (simplified characters)':'English';
+  const prompt=`You are a friendly ${L} tutor for a Vietnamese learner. ${zh?'The learner buys Samsung phone spare parts from Chinese suppliers and chats with them on WeChat. Level: about HSK 1-2.':'The learner is a software developer at an Indian IT company. Level: intermediate.'}
+Situation (Vietnamese): ${sc[0]}
+Learner's attempt: """${ans}"""
+${zh?'If the learner wrote pinyin instead of characters, accept it and give characters in your answer.':''}
+Reply with JSON only, no other text:
+{"score": integer 1-5 (5 = correct and natural), "verdict": "one short sentence in Vietnamese", "fixed": "the learner's sentence corrected, keeping their own wording where possible", "fixed_pinyin": "${zh?'pinyin with tone marks for fixed':''}", "natural": "how a native speaker would naturally say it in this situation", "natural_pinyin": "${zh?'pinyin with tone marks for natural':''}", "notes": ["up to 3 short tips in Vietnamese about mistakes or useful words"]}`;
+  try{
+    let r;
+    if(typeof SAMPLE.json==='function')r=await SAMPLE.json(prompt,{signal:my.signal});
+    else{const t=(await SAMPLE(prompt,{signal:my.signal})).text||'';r=JSON.parse((t.match(/\{[\s\S]*\}/)||['{}'])[0])}
+    if(my!==ctrl)return;
+    r=r&&typeof r==='object'?r:{};
+    const sc5=Math.max(1,Math.min(5,parseInt(r.score,10)||3));
+    const head=el('div','rb');head.append(el('h4',null,'Claude chấm'));
+    const bar=el('div','score');for(let i=1;i<=5;i++)bar.append(el('i',i<=sc5?'on':''));bar.append(el('span','small',` ${sc5}/5`));
+    head.append(bar,el('p','verdict',String(r.verdict||'')));
+    const out=[head];
+    if(r.fixed)out.push(sayBlock('Câu của bạn, đã sửa',String(r.fixed),zh?String(r.fixed_pinyin||''):'',tr));
+    if(r.natural&&r.natural!==r.fixed)out.push(sayBlock('Người bản xứ hay nói',String(r.natural),zh?String(r.natural_pinyin||''):'',tr));
+    const notes=Array.isArray(r.notes)?r.notes.slice(0,3):[];
+    if(notes.length){const d=el('div','rb');d.append(el('h4',null,'Ghi chú'));const ul=el('ul');notes.forEach(n=>ul.append(el('li',null,String(n))));d.append(ul);out.push(d)}
+    $('#pres').replaceChildren(...out);
+    tick2();
+  }catch(e){
+    if(my!==ctrl||(e&&e.name==='AbortError'))return;
+    const c=e&&e.code;
+    if(c==='not_granted'){SAMPLE=null;V.sst=2;renderPractice()}
+    $('#pres').replaceChildren(el('div','empty',c==='rate_limited'?'Claude đang bận, thử lại sau ít phút nhé. Trong lúc chờ, bấm "Xem câu mẫu".':c==='not_granted'?'Chưa được phép nhờ Claude chấm. Bạn vẫn có thể xem câu mẫu.':'Chưa chấm được lần này. Thử lại, hoặc bấm "Xem câu mẫu".'));
+  }
+});
+function tick2(){const d=day();d.n=(d.n||0)+1;d.s=(d.s||0)+60;putMeta();renderHead()}
+
+/* Từ vựng */
+$('#q').addEventListener('input',()=>renderVocab());
+function renderVocab(){
+  const tr=V.tr,f=V.vf[tr]||'',qv=fold($('#q').value.trim()),qn=qv.replace(/\s/g,'');
+  $('#vchips').innerHTML=[['','Tất cả'],...T[tr].map(t=>[t.k,t.n])].map(([k,n])=>`<button class="chip" data-vf="${k}" aria-pressed="${f===k}">${esc(n)}</button>`).join('');
+  let l=CARDS.filter(c=>c.tr===tr&&(!f||c.tp===f));
+  if(qv)l=l.filter(c=>{const h=fold(c.f+' '+(c.p||'')+' '+c.v);return h.includes(qv)||h.replace(/\s/g,'').includes(qn)});
+  $('#vcount').textContent=`${l.length} thẻ · ${l.filter(c=>S.cards[c.id]).length} đã gặp`;
+  let h='',last='';
+  for(const c of l){
+    if(c.tp!==last){last=c.tp;h+=`<h3 class="vh">${esc(TN[c.tp])}</h3>`}
+    const x=S.cards[c.id],lv=!x?0:x.b>=5?3:x.b>=3?2:1;
+    h+=`<div class="vrow"><div class="vf">${c.tr==='zh'?`<span class="vz" lang="zh-CN">${esc(c.f)}</span><span class="vp">${esc(c.p)}</span>`:`<span class="ve" lang="en">${esc(c.f)}</span>`}</div><div class="vm">${esc(c.v)}</div><span class="lv l${lv}">${['Chưa học','Đang học','Khá nhớ','Đã thuộc'][lv]}</span><button class="spk" data-say="${c.id}:f" aria-label="Nghe">${SPK}</button></div>`;
+  }
+  $('#vlist').innerHTML=h||'<p class="small">Không tìm thấy từ nào.</p>';
+}
+
+/* Cài đặt */
+function voiceInfo(){
+  if(TTS&&S.meta.set.voice!=='browser')return 'Đang dùng giọng đọc của Claude.';
+  if(!('speechSynthesis' in window))return 'Trình duyệt này không đọc thành tiếng được.';
+  if(voices.length&&!voices.some(v=>/^zh/i.test(v.lang)))return 'Trình duyệt chưa có giọng tiếng Trung. Trên Windows: Cài đặt → Thời gian và ngôn ngữ → Giọng nói → Thêm giọng nói → Tiếng Trung (giản thể). Hoặc mở trang bằng Chrome hay Edge.';
+  return 'Đang dùng giọng của trình duyệt.';
+}
+function renderSettings(){
+  const st=S.meta.set;
+  $('#newPer').value=String(st.newPer);$('#rate').value=String(st.rate);$('#voice').value=st.voice;
+  $('#pin').checked=!!st.pin;$('#auto').checked=!!st.auto;
+  $('#vinfo').textContent=voiceInfo();$('#syncinfo').textContent=SYNC[V.sync];
+}
+for(const id of ['newPer','rate','voice','pin','auto'])$('#'+id).addEventListener('change',e=>{
+  const t=e.target;S.meta.set[id]=t.type==='checkbox'?t.checked:id==='voice'?t.value:+t.value;S.meta.st=Date.now();putMeta();
+  if(id==='newPer')for(const tr of ['zh','en'])if(fresh(V.ses[tr]))V.ses[tr]=build(tr);
+  persist();renderSettings();
+});
+$('#testzh').addEventListener('click',()=>say('老板，这个屏幕多少钱一个？','zh'));
+$('#testen').addEventListener('click',()=>say("Sure, I'll share the update by end of day.",'en'));
+$('#reset').addEventListener('click',e=>{
+  const b=e.currentTarget;
+  if(!b.dataset.c){b.dataset.c='1';b.textContent='Bấm lần nữa để xoá hết (không hoàn tác được)';setTimeout(()=>{delete b.dataset.c;b.textContent='Xoá toàn bộ tiến độ'},5000);return}
+  delete b.dataset.c;b.textContent='Đã xoá. Bắt đầu lại từ đầu.';
+  const ids=Object.keys(S.cards);S.cards={};S.meta.days={};save();ids.forEach(putCard);putMeta();
+  V.ses={zh:build('zh'),en:build('en')};persist();renderHead();
+});
+
+/* Điều hướng */
+const VIEWS=['hoc','luyen','tu-vung','cai-dat'];
+function renderView(){
+  if(V.view==='hoc'){renderStage();renderToday();renderSide()}
+  else if(V.view==='luyen')renderPractice();
+  else if(V.view==='tu-vung')renderVocab();
+  else renderSettings();
+}
+function route(){
+  const h=location.hash.slice(1);V.view=VIEWS.includes(h)?h:'hoc';
+  for(const v of VIEWS)$('#v-'+v).hidden=v!==V.view;
+  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+V.view?'page':'false'));
+  renderView();
+}
+addEventListener('hashchange',route);
+addEventListener('focus',()=>{for(const tr of ['zh','en']){const s=V.ses[tr];if(s&&s.date!==today()&&((s.i===0&&!s.n)||s.i>=s.q.length))V.ses[tr]=build(tr)}persist();renderHead();if(V.view==='hoc')renderView()});
+
+/* Đồng bộ tài khoản */
+function mergeMeta(r){
+  if(!r)return Object.keys(S.meta.days).length>0;
+  let ahead=false;const rd=r.days||{};
+  for(const [k,v] of Object.entries(rd)){const l=S.meta.days[k]||(S.meta.days[k]={});for(const f in v)if(typeof v[f]==='number'&&v[f]>(l[f]||0))l[f]=v[f]}
+  for(const [k,l] of Object.entries(S.meta.days)){const v=rd[k]||{};for(const f in l)if((l[f]||0)>(v[f]||0))ahead=true}
+  if((r.st||0)>(S.meta.st||0)&&r.set){S.meta.set={...DEF,...r.set,focus:{...DEF.focus,...(r.set.focus||{})}};S.meta.st=r.st}
+  else if((S.meta.st||0)>(r.st||0))ahead=true;
+  return ahead;
+}
+function syncShow(){if(V.view==='hoc')renderSide();if(V.view==='cai-dat')renderSettings()}
+async function initSync(){
+  const C=window.claude;
+  if(!C||typeof C.use!=='function'){V.sst=2;return}
+  C.use('tts').then(t=>{TTS=t||null;if(V.view==='cai-dat')renderSettings()},()=>{});
+  C.use('sample').then(x=>{SAMPLE=x||null;V.sst=x?1:2;if(V.view==='luyen')renderPractice()},()=>{V.sst=2;if(V.view==='luyen')renderPractice()});
+  try{
+    const [db,user]=await Promise.all([C.use('db'),C.use('user')]);
+    if(!db||!user)return;
+    const uid=await user.id();if(!uid)return;
+    const base='data/users/'+uid;V.sync=2;syncShow();
+    const to=setTimeout(()=>{V.sync=3;syncShow()},10000);
+    const snap=await db.collection(base).get();clearTimeout(to);
+    const live=!(snap.metadata&&snap.metadata.fromCache),remote={};let rmeta=null;
+    for(const d of snap.docs||[]){const x=(d.data&&d.data())||{},id=d.id||x.id;if(!id)continue;if(id==='meta')rmeta=x;else if(BY[id])remote[id]=x}
+    for(const [id,r] of Object.entries(remote)){const l=S.cards[id];if(!l||(r.t||0)>(l.t||0)){const {id:_,...rest}=r;S.cards[id]={...rest}}}
+    const up=live?Object.keys(S.cards).filter(id=>{const r=remote[id];return !r||(S.cards[id].t||0)>(r.t||0)}):[];
+    const ahead=mergeMeta(rmeta);
+    save();DB={db,base};V.sync=1;
+    for(const tr of ['zh','en'])if(fresh(V.ses[tr]))V.ses[tr]=build(tr);
+    persist();renderHead();renderView();
+    up.forEach(putCard);
+    if(live&&ahead)putMeta();
+  }catch(e){V.sync=0;syncShow()}
+}
+
+/* Khởi động */
+{const sv=ls.get(SK)||{};for(const tr of ['zh','en']){const s=sv[tr];if(s&&s.date===today()&&Array.isArray(s.q))V.ses[tr]=s}}
+setTrack(ls.get(TK)||'zh');
+route();
+initSync();
+const H=window.claude&&window.claude.hot;
+try{H&&H.snapshot&&H.snapshot(()=>({ans:$('#ans').value}))}catch(e){}
+try{H&&H.ready&&H.ready(d=>{if(d&&d.ans&&!$('#ans').value)$('#ans').value=d.ans})}catch(e){}
+}
+</script>
+</body>
+</html>
